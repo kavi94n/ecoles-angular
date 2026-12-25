@@ -1,0 +1,26 @@
+.detail {
+  background: var(--fond-carte);
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: 1.25rem;
+  color: var(--primaire);
+}
+
+dt {
+  font-weight: bold;
+  font-size: 0.85rem;
+  color: var(--texte-doux);
+}
+
+dd {
+  margin: 0 0 12px;
+}
+
+.aide {
+  color: var(--texte-doux);
+}

@@ -1,0 +1,87 @@
+.retour {
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+h2 {
+  margin: 0 0 4px;
+  color: var(--primaire);
+}
+
+.adresse {
+  margin: 0 0 20px;
+  color: var(--texte-doux);
+}
+
+form {
+  max-width: 640px;
+  background: var(--fond-carte);
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.ligne {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.champ {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+input[type='text'],
+input[type='email'],
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  font: inherit;
+  border: 1px solid var(--bordure);
+  border-radius: 6px;
+}
+
+input.ng-invalid.ng-touched,
+textarea.ng-invalid.ng-touched {
+  border-color: var(--erreur);
+}
+
+.case {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.case label {
+  margin: 0;
+  font-weight: normal;
+}
+
+.erreur {
+  color: var(--erreur);
+  font-size: 0.9rem;
+  margin: 6px 0 0;
+}
+
+.succes {
+  max-width: 640px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border-radius: 6px;
+  background: #e6f4ea;
+  color: #1e6b34;
+}
+
+@media (max-width: 600px) {
+  .ligne {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,12 @@
+@if (chargement()) {
+  <p class="info">Chargement des établissements…</p>
+} @else if (erreur()) {
+  <p class="info erreur">Impossible de charger les établissements. Vérifiez votre connexion puis rechargez la page.</p>
+} @else {
+  <p class="info">{{ ecoles().length }} établissements scolaires</p>
+}
+
+<div class="grille">
+  <app-carte [ecoles]="ecoles()" (ecoleSelectionnee)="choisir($event)" />
+  <app-detail-ecole [ecole]="ecoleChoisie()" />
+</div>

@@ -1,0 +1,38 @@
+/* Couleurs et styles communs à toute l'application */
+:root {
+  --primaire: #1d3c8f;
+  --primaire-fonce: #142a66;
+  --texte: #222;
+  --texte-doux: #555;
+  --bordure: #d5d9e3;
+  --fond: #f4f6fb;
+  --fond-carte: #fff;
+  --erreur: #c0392b;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--texte);
+  background: var(--fond);
+}
+
+a {
+  color: var(--primaire);
+}
+
+.bouton {
+  display: inline-block;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  background: var(--primaire);
+  color: #fff;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.bouton:hover {
+  background: var(--primaire-fonce);
+}

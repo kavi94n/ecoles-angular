@@ -1,0 +1,69 @@
+<a routerLink="/" class="retour">← Retour à la carte</a>
+
+@if (chargement()) {
+  <p>Chargement de l'établissement…</p>
+} @else if (!ecole()) {
+  <p class="erreur">Établissement introuvable.</p>
+} @else {
+  <h2>Contacter : {{ ecole()?.nom }}</h2>
+  <p class="adresse">{{ ecole()?.adresse }}, {{ ecole()?.codePostal }} {{ ecole()?.commune }}</p>
+
+  @if (envoye()) {
+    <p class="succes" role="status">
+      Merci, votre message a bien été pris en compte. (Formulaire de démonstration : aucun message n'est réellement envoyé.)
+    </p>
+  }
+
+  <form [formGroup]="formulaire" (ngSubmit)="envoyer()" novalidate>
+    <div class="ligne">
+      <div class="champ">
+        <label for="nom">Nom</label>
+        <input id="nom" type="text" formControlName="nom" autocomplete="family-name" />
+        @if (enErreur('nom')) {
+          <p class="erreur">Le nom est obligatoire.</p>
+        }
+      </div>
+      <div class="champ">
+        <label for="prenom">Prénom</label>
+        <input id="prenom" type="text" formControlName="prenom" autocomplete="given-name" />
+        @if (enErreur('prenom')) {
+          <p class="erreur">Le prénom est obligatoire.</p>
+        }
+      </div>
+    </div>
+
+    <div class="champ">
+      <label for="email">Adresse e-mail</label>
+      <input id="email" type="email" formControlName="email" autocomplete="email" />
+      @if (enErreur('email')) {
+        <p class="erreur">Indiquez une adresse e-mail valide.</p>
+      }
+    </div>
+
+    <div class="champ">
+      <label for="objet">Objet</label>
+      <input id="objet" type="text" formControlName="objet" />
+      @if (enErreur('objet')) {
+        <p class="erreur">L'objet est obligatoire (100 caractères maximum).</p>
+      }
+    </div>
+
+    <div class="champ">
+      <label for="message">Message</label>
+      <textarea id="message" rows="6" formControlName="message"></textarea>
+      @if (enErreur('message')) {
+        <p class="erreur">Le message doit contenir au moins 10 caractères.</p>
+      }
+    </div>
+
+    <div class="champ case">
+      <input id="cgu" type="checkbox" formControlName="cgu" />
+      <label for="cgu">J'accepte les conditions générales d'utilisation</label>
+    </div>
+    @if (enErreur('cgu')) {
+      <p class="erreur">Vous devez accepter les conditions générales d'utilisation.</p>
+    }
+
+    <button type="submit" class="bouton">Envoyer</button>
+  </form>
+}

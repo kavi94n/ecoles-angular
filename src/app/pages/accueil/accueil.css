@@ -1,0 +1,21 @@
+.info {
+  margin: 0 0 12px;
+  color: var(--texte-doux);
+}
+
+.erreur {
+  color: var(--erreur);
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 800px) {
+  .grille {
+    grid-template-columns: 1fr;
+  }
+}

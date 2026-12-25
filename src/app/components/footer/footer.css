@@ -1,0 +1,11 @@
+footer {
+  border-top: 1px solid var(--bordure);
+  padding: 16px 20px;
+  text-align: center;
+  color: var(--texte-doux);
+  font-size: 0.9rem;
+}
+
+p {
+  margin: 0;
+}

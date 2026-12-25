@@ -1,0 +1,16 @@
+<aside class="detail">
+  @if (ecole(); as ecole) {
+    <h2>{{ ecole.nom }}</h2>
+    <dl>
+      <dt>Adresse</dt>
+      <dd>{{ ecole.adresse }}<br />{{ ecole.codePostal }} {{ ecole.commune }}</dd>
+      <dt>Type d'établissement</dt>
+      <dd>{{ ecole.type }}</dd>
+      <dt>Statut</dt>
+      <dd>{{ ecole.statut }}</dd>
+    </dl>
+    <a class="bouton" [routerLink]="['/contact', ecole.id]">Contact</a>
+  } @else {
+    <p class="aide">Cliquez sur un marqueur de la carte pour afficher le détail d'un établissement.</p>
+  }
+</aside>
